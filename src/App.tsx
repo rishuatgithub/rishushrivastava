@@ -1,56 +1,160 @@
 import { useState } from 'react';
-import { ArrowUpRight, ArrowRight, MapPin, Linkedin, Github, Download, Calendar, Database, BrainCircuit, Layers, Menu, X } from 'lucide-react';
-import { INTRO_HIGHLIGHTS as profile, EXPERIENCE_HISTORY, SKILL_CATEGORIES, CERTIFICATIONS, BLOG_ARTICLES } from './data';
+import { ArrowUpRight, ArrowUp, Linkedin, Github, Download, Calendar, Mail, Menu, X } from 'lucide-react';
+import { INTRO_HIGHLIGHTS as profile, EXPERIENCE_HISTORY, ENTERPRISE_PROJECTS, SKILL_CATEGORIES, CERTIFICATIONS, BLOG_ARTICLES, OPEN_SOURCE_PROJECTS } from './data';
+import type { OpenSourceProject } from './types';
 
-const specialties = [Database, BrainCircuit, Layers];
 const email = 'rishu.shrivastava@gmail.com';
+const calendar = 'https://calendly.com/rishu-shrivastava/meet-with-rishu';
+const [leadProject, ...otherProjects] = OPEN_SOURCE_PROJECTS;
+
+const navItems = [['Open source', 'open-source'], ['Experience', 'experience'], ['Projects', 'projects'], ['Skills', 'skills'], ['Writing', 'writing']];
+
+const results = [
+  [profile.experienceYears, 'years in enterprise data and AI'],
+  ['$2M', 'GenAI initiative directed'],
+  ['60–70%', 'less migration effort on a customer project'],
+  [String(OPEN_SOURCE_PROJECTS.length), 'open-source products published'],
+];
+
+const skillGroups = [
+  ['Applied AI & engineering', 'Agents, LLM applications and the software around them.'],
+  ['Data & cloud architecture', 'Scalable platforms, trusted data and real-time integration.'],
+  ['Advisory & delivery', 'From executive conversations to repeatable infrastructure.'],
+];
+
+// An illustrative LangBraid run: approval, crash and resume without repeating a side effect.
+const exampleRun = [
+  ['Model call', 'Agent decides to issue a refund'],
+  ['Approval', 'Run pauses for a person', 'waiting'],
+  ['Crash', 'Process stops while waiting', 'stopped'],
+  ['Resume', 'Another process continues from the journal'],
+  ['Tool call', 'Approved, and the refund runs once', 'done'],
+];
+
+const articleSource = (url: string) => url.includes('pentaho.com') ? 'Pentaho' : url.includes('appsthatmatter.uk') ? 'Apps That Matter' : 'Tech Spaghetti';
+
+function ProjectLinks({ project }: { project: OpenSourceProject }) {
+  return (
+    <div className="project-links">
+      <a href={project.productUrl} target="_blank" rel="noreferrer" aria-label={`${project.name} product page`}>Product <ArrowUpRight size={16} /></a>
+      <a href={project.codeUrl} target="_blank" rel="noreferrer" aria-label={`${project.name} source code on GitHub`}><Github size={16} /> Code</a>
+      <span className="licence">{project.licence}</span>
+    </div>
+  );
+}
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const closeMenu = () => setMenuOpen(false);
+
   return (
     <div className="portfolio" id="top">
       <a className="skip-link" href="#main">Skip to content</a>
-      <nav className="navigation" aria-label="Main navigation">
-        <a className="wordmark" href="#top"><span className="monogram">rs.</span><span>Rishu Shrivastava<span className="wordmark-sub">DATA & AI ARCHITECT</span></span></a>
-        <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen}>{menuOpen ? <X /> : <Menu />}</button>
-        <div className={`nav-links ${menuOpen ? 'is-open' : ''}`}>
-          {['Skills', 'Experience', 'Projects', 'Writing'].map(item => <a key={item} href={`#${item.toLowerCase()}`} onClick={() => setMenuOpen(false)}>{item}</a>)}
-          <a href="#contact" className="nav-contact" onClick={() => setMenuOpen(false)}>Let’s connect <ArrowUpRight size={15} /></a>
-        </div>
-      </nav>
-      <main id="main">
-        <header className="hero page-width">
-          <div className="hero-content">
-            <div className="eyebrow"><span className="status-dot" /> DATA, AI & PRODUCT INNOVATION</div>
-            <h1>Rishu Shrivastava<span>Senior Data &<br />AI Architect.</span></h1>
-            <p className="hero-description">I turn complex data challenges into enterprise platforms and AI products that deliver measurable results.</p>
-            <p className="hero-context">{profile.experienceYears} years across cloud architecture, real-time data and product innovation. Currently at <strong>Pentaho / Hitachi Vantara.</strong></p>
-            <div className="hero-actions"><a className="button button-primary" href={`mailto:${email}`}>Get in touch <ArrowUpRight size={17} /></a><a className="button button-secondary" href={profile.linkedIn} target="_blank" rel="noreferrer"><Linkedin size={17} /> LinkedIn</a><button className="text-button" onClick={() => window.print()}><Download size={16} /> Print / save PDF</button></div>
-            <div className="hero-location"><MapPin size={14} /> London, United Kingdom <span>·</span> Enterprise data & AI</div>
+
+      <div className="nav-bar">
+        <nav className="navigation container" aria-label="Main navigation">
+          <a className="wordmark" href="#top"><span className="monogram" aria-hidden="true">rs</span>Rishu Shrivastava</a>
+          <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen}>{menuOpen ? <X /> : <Menu />}</button>
+          <div className={`nav-links ${menuOpen ? 'is-open' : ''}`}>
+            {navItems.map(([label, id]) => <a key={id} href={`#${id}`} onClick={closeMenu}>{label}</a>)}
+            <a href="#contact" className="nav-contact" onClick={closeMenu}>Contact</a>
           </div>
-          <aside className="profile-panel">
-            <div className="portrait-frame"><img src="https://github.com/rishuatgithub.png" alt="Rishu Shrivastava" onError={e => { e.currentTarget.style.display = 'none'; }} /><span className="portrait-initials" aria-hidden="true">RS</span><div className="portrait-caption"><span>SENIOR ARCHITECT</span><strong>From architecture<br />to real-world impact.</strong></div></div>
-            <div className="profile-note"><span className="status-dot" /><p>Open to advisory, consulting<br />and speaking opportunities</p><ArrowUpRight size={20} /></div>
-          </aside>
+        </nav>
+      </div>
+
+      <main id="main">
+        <header className="hero">
+          <div className="container hero-layout">
+            <div>
+              <h1>Rishu Shrivastava<span>Data & AI Architect</span></h1>
+              <p className="hero-description">I help enterprises put AI into production, and I build the open-source tools that make agents safe to run.</p>
+              <p className="hero-context">Senior Solutions Architect at <strong>Pentaho</strong> and AI-native product builder, based in London.</p>
+              <div className="hero-actions">
+                <a className="button button-primary" href={profile.resume} download><Download size={18} /> Download resume</a>
+                <a className="button button-secondary" href={`mailto:${email}`}><Mail size={18} /> Get in touch</a>
+                <a className="icon-link" href={profile.linkedIn} target="_blank" rel="noreferrer" aria-label="LinkedIn profile"><Linkedin size={20} /></a>
+                <a className="icon-link" href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub profile"><Github size={20} /></a>
+              </div>
+            </div>
+            <div className="portrait"><span aria-hidden="true">RS</span><img src="https://github.com/rishuatgithub.png" alt="Rishu Shrivastava" width="460" height="460" onError={e => { e.currentTarget.style.display = 'none'; }} /></div>
+          </div>
         </header>
-        <section className="impact-strip page-width" aria-label="Career highlights">
-          {[[profile.experienceYears, 'Years in data & technology'], ['$2M', 'GenAI initiative directed'], ['60–70%', 'Migration effort reduced'], ['CDC', 'Change data capture launched']].map(([value, label]) => <div key={value}><strong>{value}</strong><span>{label}</span></div>)}
+
+        <section className="results" aria-label="Career highlights">
+          <div className="container results-grid">{results.map(([value, label]) => <div key={label}><strong>{value}</strong><span>{label}</span></div>)}</div>
         </section>
-        <section id="skills" className="section page-width">
-          <div className="section-heading"><div><span className="eyebrow">01 / EXPERTISE</span><h2>The skills behind the solutions.</h2></div><p>Hands-on engineering depth.<br />Enterprise architecture perspective.</p></div>
-          <div className="skills-grid">{SKILL_CATEGORIES.map((category, i) => { const Icon = specialties[i]; return <article className="skill-card" key={category.title}><Icon size={25} strokeWidth={1.5} /><h3>{['Data & cloud architecture', 'AI & software engineering', 'Platform & delivery'][i]}</h3><p>{['Scalable platforms, trusted data and real-time integration.', 'Enterprise AI, intelligent workflows and production software.', 'Repeatable infrastructure and reliable enterprise delivery.'][i]}</p><div className="skill-tags">{category.skills.map(skill => <span key={skill.name}>{skill.name}</span>)}</div></article>; })}</div>
-          <div className="certifications"><span className="eyebrow">CERTIFICATIONS & TRAINING</span><div>{CERTIFICATIONS.slice(0, 3).map(cert => <span key={cert.name}>{cert.name}<small>{cert.issuer} · Earned {cert.year}</small></span>)}</div><details><summary>View more certifications & training</summary><div className="additional-certs">{CERTIFICATIONS.slice(3).map(cert => <span key={cert.name}>{cert.name}<small>{cert.issuer} · Earned {cert.year}</small></span>)}</div></details></div>
+
+        <section id="open-source" className="section container">
+          <div className="section-heading"><h2>Open source</h2><p>Independent work published under Apps That Matter, separate from my role at Pentaho.</p></div>
+          <article className="lead-project">
+            <div className="lead-copy">
+              <h3>{leadProject.name}</h3>
+              <p className="tagline">{leadProject.tagline}</p>
+              <p>{leadProject.description}</p>
+              <ul>{leadProject.highlights.map(point => <li key={point}>{point}</li>)}</ul>
+              <p className="technologies">{leadProject.technologies.join(' · ')}</p>
+              <ProjectLinks project={leadProject} />
+            </div>
+            <figure className="run">
+              <figcaption>Example run</figcaption>
+              <ol>{exampleRun.map(([step, detail, state]) => <li key={step} className={state}><strong>{step}</strong><span>{detail}</span></li>)}</ol>
+            </figure>
+          </article>
+          <div className="card-grid">{otherProjects.map(project => <article className="card" key={project.id}><h3>{project.name}</h3><p className="tagline">{project.tagline}</p><p>{project.description}</p><p className="technologies">{project.technologies.join(' · ')}</p><ProjectLinks project={project} /></article>)}</div>
         </section>
-        <section id="experience" className="section experience-section"><div className="page-width"><div className="section-heading"><div><span className="eyebrow">02 / EXPERIENCE</span><h2>Built over years. Proven in practice.</h2></div><button className="text-button" onClick={() => window.print()}>Print / save portfolio <Download size={16} /></button></div>
-          <div className="experience-list">{EXPERIENCE_HISTORY.map((job, index) => <article className="experience-row" key={job.id}><div className="experience-meta"><span className={index === 0 ? 'current-label' : 'period'}>{job.period}</span><p>{job.location}</p></div><div className="experience-content"><h3>{job.role}</h3><div className="company">{job.company}{index === 0 && <span>Current role</span>}</div><ul>{job.bulletPoints.map(point => <li key={point}>{point}</li>)}</ul><div className="technology-line">{job.technologies.join(' · ')}</div></div></article>)}</div>
-        </div></section>
-        <section id="projects" className="section page-width"><div className="section-heading"><div><span className="eyebrow">03 / SELECTED WORK</span><h2>Architecture with an outcome.</h2></div><a className="text-button" href={profile.github} target="_blank" rel="noreferrer">View public code on GitHub <ArrowUpRight size={17} /></a></div>
-          <div className="projects-grid">{EXPERIENCE_HISTORY.slice(0, 3).map((job, i) => <article className="project-card" key={job.id}><div className="project-index">0{i + 1}<span>{['ENTERPRISE AI · REAL-TIME DATA', 'CLOUD · ANALYTICS', 'AI · INNOVATION'][i]}</span></div><h3>{job.featuredProject.name}</h3><p>{job.featuredProject.description}</p><div className="project-footer">{job.company}</div></article>)}</div>
+
+        <section id="experience" className="section tinted">
+          <div className="container">
+            <div className="section-heading"><h2>Experience</h2><a className="text-link" href={profile.resume} download><Download size={17} /> Download resume</a></div>
+            <div className="experience-list">{EXPERIENCE_HISTORY.map((job, index) => (
+              <article className="job" key={job.id}>
+                <div className="job-meta"><strong>{job.period}</strong><span>{job.location}</span>{index === 0 && <span className="current">Current role</span>}</div>
+                <div>
+                  <h3>{job.company}</h3>
+                  <p className="job-role">{job.role}</p>
+                  {job.team && <p className="job-note">{job.team}</p>}
+                  {job.progression && <p className="job-note">{job.progression}</p>}
+                  <ul>{job.bulletPoints.map(point => <li key={point}>{point}</li>)}</ul>
+                  <p className="technologies">{job.technologies.join(' · ')}</p>
+                </div>
+              </article>
+            ))}</div>
+          </div>
         </section>
-        <section id="writing" className="section page-width writing-section"><div className="section-heading"><div><span className="eyebrow">04 / IDEAS & INSIGHTS</span><h2>Sharing what I learn.</h2></div><a className="text-button" href={profile.blog} target="_blank" rel="noreferrer">Visit the blog <ArrowUpRight size={17} /></a></div><div className="articles">{BLOG_ARTICLES.map(article => <a className="article-row" key={article.id} href={article.url} target="_blank" rel="noreferrer"><span className="article-category">{article.category}</span><h3>{article.title}</h3><span className="reading-time">{article.category === "AI Integration" ? "Pentaho" : "Personal blog"}</span><ArrowUpRight size={20} /></a>)}</div></section>
-        <section id="contact" className="contact-section"><div className="page-width contact-layout"><div><span className="eyebrow">LET’S CONNECT</span><h2>Have a role or a challenge<br />in mind? Let’s talk.</h2><p>For recruitment conversations, architectural consulting,<br />strategic advisory and speaking engagements.</p><a className="email-link" href={`mailto:${email}`}>{email}<ArrowUpRight size={23} /></a></div><div className="contact-links"><a href="https://calendly.com/rishu-shrivastava/meet-with-rishu" target="_blank" rel="noreferrer"><Calendar size={19} /><span>Book a conversation<small>Find a time that works for you</small></span><ArrowUpRight size={19} /></a><a href={profile.linkedIn} target="_blank" rel="noreferrer"><Linkedin size={19} /><span>Connect on LinkedIn<small>Experience, updates and introductions</small></span><ArrowUpRight size={19} /></a><a href={profile.github} target="_blank" rel="noreferrer"><Github size={19} /><span>Explore my code<small>Projects and contributions on GitHub</small></span><ArrowUpRight size={19} /></a></div></div></section>
+
+        <section id="projects" className="section container">
+          <div className="section-heading"><h2>Enterprise projects</h2></div>
+          <div className="card-grid">{ENTERPRISE_PROJECTS.map(project => <article className="card" key={project.name}><p className="card-company">{project.company}</p><h3>{project.name}</h3><p>{project.description}</p></article>)}</div>
+        </section>
+
+        <section id="skills" className="section tinted">
+          <div className="container">
+            <div className="section-heading"><h2>Skills</h2></div>
+            <div className="skill-groups">{SKILL_CATEGORIES.map((category, i) => <article key={category.title}><h3>{skillGroups[i][0]}</h3><p>{skillGroups[i][1]}</p><ul>{category.skills.map(skill => <li key={skill.name}>{skill.name}</li>)}</ul></article>)}</div>
+            <div className="certifications">
+              <h3>Certifications and training</h3>
+              <ul>{CERTIFICATIONS.map(cert => <li key={cert.name}><span>{cert.name}<small>{cert.issuer}</small></span><time dateTime={cert.year}>{cert.year}</time></li>)}</ul>
+            </div>
+          </div>
+        </section>
+
+        <section id="writing" className="section container">
+          <div className="section-heading"><h2>Writing</h2><a className="text-link" href={profile.blog} target="_blank" rel="noreferrer">Visit the blog <ArrowUpRight size={17} /></a></div>
+          <div className="articles">{BLOG_ARTICLES.map(article => <a className="article-row" key={article.id} href={article.url} target="_blank" rel="noreferrer"><time dateTime={article.publishDate}>{article.publishDate.slice(0, 4)}</time><span><strong>{article.title}</strong><small>{articleSource(article.url)} · {article.category}</small></span><ArrowUpRight size={20} /></a>)}</div>
+        </section>
+
+        <section id="contact" className="contact">
+          <div className="container contact-layout">
+            <div><h2>Let’s talk</h2><p>I’m happy to talk about applied AI, data architecture, open source and speaking.</p><a className="email-link" href={`mailto:${email}`}>{email}</a></div>
+            <div className="contact-links">
+              <a href={calendar} target="_blank" rel="noreferrer"><Calendar size={20} /> Book a conversation <ArrowUpRight size={18} /></a>
+              <a href={profile.linkedIn} target="_blank" rel="noreferrer"><Linkedin size={20} /> Connect on LinkedIn <ArrowUpRight size={18} /></a>
+              <a href={profile.github} target="_blank" rel="noreferrer"><Github size={20} /> See my code on GitHub <ArrowUpRight size={18} /></a>
+            </div>
+          </div>
+          <footer className="container footer"><span>© {new Date().getFullYear()} Rishu Shrivastava</span><a href="#top">Back to top <ArrowUp size={15} /></a></footer>
+        </section>
       </main>
-      <footer className="page-width footer"><span>© {new Date().getFullYear()} Rishu Shrivastava</span><span>London, UK · Data, AI & Product Innovation</span><a href="#top">Back to top <ArrowRight size={14} /></a></footer>
     </div>
   );
 }

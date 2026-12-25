@@ -1,121 +1,176 @@
-import { BlogArticle, SkillCategory, ExperienceItem, Certification } from "./types";
+import { BlogArticle, SkillCategory, ExperienceItem, Certification, OpenSourceProject } from "./types";
 
 export const INTRO_HIGHLIGHTS = {
   name: "Rishu Shrivastava",
-  title: "Senior Architect (Data, AI & Product Innovation)",
+  title: "Data & AI Architect",
   location: "London, UK",
   experienceYears: "14+",
-  bio: "Senior Data & AI Architect with 14+ years of experience building cloud-native data platforms, real-time systems, and enterprise GenAI products. Leading product innovation and architecture at Pentaho, with work spanning a $2M generative AI initiative, agentic migration workflows and real-time change data capture.",
-  currentStatus: "Open to strategic advisory roles, speaking engagements, and architectural consulting",
+  bio: "Data & AI Architect with 14+ years of experience taking enterprise data and AI from idea to production. I lead Professional Services for EMEA at Pentaho, advise customers and executives on AI adoption, and build open-source infrastructure for AI agents.",
+  currentStatus: "Happy to talk about applied AI and data architecture",
   linkedIn: "https://www.linkedin.com/in/rishushrivastava/",
   github: "https://github.com/rishuatgithub",
-  blog: "https://anotherreeshu.wordpress.com",
+  blog: "https://tech-spaghetti.com",
+  resume: "/Rishu_Shrivastava_Resume.pdf",
 };
+
+// Independent work. Keep every claim checkable in the linked public repository.
+export const OPEN_SOURCE_PROJECTS: OpenSourceProject[] = [
+  {
+    id: "langbraid",
+    name: "LangBraid",
+    tagline: "AI agents that pause, resume and explain themselves",
+    description: "A Java framework for LLM agents that do real work. An agent can wait for a person to approve a tool call, survive a crash and continue in another process, without silently repeating side effects.",
+    highlights: [
+      "Every model call, tool call and approval is written to an append-only journal, so a run can be explained from its record.",
+      "Tools declare their effect, and the rules for resuming a run follow from it.",
+      "Works with Claude, OpenAI, Gemini, Ollama and Hugging Face, plus tools from MCP servers.",
+      "Agents can be tested offline with scripted models and record-and-replay."
+    ],
+    technologies: ["Java 21", "MCP", "PostgreSQL", "OpenTelemetry", "Maven Central"],
+    licence: "Apache 2.0",
+    productUrl: "https://appsthatmatter.uk/langbraid/",
+    codeUrl: "https://github.com/atmenterprise/langbraid"
+  },
+  {
+    id: "koonj",
+    name: "Koonj",
+    tagline: "File catalog, archive and recall",
+    description: "A self-hosted platform that catalogs files, archives cold data to cheaper storage and recalls it on demand from ordinary file managers. An MCP server gives AI assistants project-scoped access.",
+    highlights: [],
+    technologies: ["Java 21", "Spring Boot", "RabbitMQ", "PostgreSQL", "FUSE", "Keycloak", "React"],
+    licence: "GPL 2.0",
+    productUrl: "https://appsthatmatter.uk/koonj/",
+    codeUrl: "https://github.com/atmenterprise/koonj"
+  },
+  {
+    id: "storage-connectors",
+    name: "Storage connectors",
+    tagline: "17 connectors behind one small interface",
+    description: "Installable Java connectors for S3, Azure, SharePoint, Databricks, HDFS, tape and more. Each ships as a signed bundle, runs in its own class loader and passes the same conformance kit.",
+    highlights: [],
+    technologies: ["Java 21", "SPI design", "Ed25519 signing", "Maven"],
+    licence: "Apache 2.0",
+    productUrl: "https://appsthatmatter.uk/storage-connectors/",
+    codeUrl: "https://github.com/atmenterprise/storage-connectors"
+  },
+  {
+    id: "openmarkdown",
+    name: "OpenMarkdown",
+    tagline: "A Markdown editor AI agents can work in",
+    description: "A browser-based editor that Claude Code, Codex and Cursor can use through a local MCP server. Agent edits stay unsaved until a person has reviewed them.",
+    highlights: [],
+    technologies: ["React", "TypeScript", "MCP", "npm"],
+    licence: "Apache 2.0",
+    productUrl: "https://appsthatmatter.uk/openmarkdown/",
+    codeUrl: "https://github.com/atmenterprise/openMarkdown"
+  }
+];
 
 export const EXPERIENCE_HISTORY: ExperienceItem[] = [
   {
-    id: "exp1",
-    role: "Senior Architect, Product Innovation & Professional Services",
-    company: "Hitachi Vantara / Pentaho",
-    location: "United Kingdom",
-    period: "Jul 2022 – Present",
+    id: "exp0",
+    role: "Senior Solutions Architect",
+    company: "Pentaho",
+    team: "Product Innovation & Professional Services",
+    location: "London, United Kingdom",
+    period: "Jun 2026 – Present",
     bulletPoints: [
-      "Lead EMEA Data and AI architecture strategy, designing scalable enterprise deployments of Pentaho Data Integration and Pentaho Data Catalog for global enterprise clients.",
-      "Directed a $2M GenAI initiative with Hitachi Ltd, delivering core AI platform capabilities for enterprise use cases.",
-      "Architected and shipped Pentaho Change Data Capture (CDC) to general availability (GA), enabling high-throughput, real-time data ingestion.",
-      "Conceived and delivered an agentic AI migration accelerator to translate Informatica mappings to Pentaho Data Integration, reducing migration effort by 60–70%."
+      "Lead the Professional Services team across EMEA as a senior forward deployed engineer and solutions architect, building custom AI and data solutions around specific customer needs.",
+      "Architect complete data and AI landscapes for customers, working daily with sales and pre-sales and advising executives on AI roadmaps."
     ],
-    technologies: ["Pentaho Data Integration", "Pentaho Data Catalog", "AWS", "Snowflake", "Generative AI", "Agentic AI", "Python", "Java", "Terraform", "Docker", "DevOps", "Data Governance"],
-    featuredProject: {
-      name: "GenAI Migration Accelerator & CDC",
-      description: "Built agentic workflows to convert Informatica mappings to Pentaho Data Integration, reducing migration effort by 60–70%. Also delivered Pentaho Change Data Capture (CDC) to general availability."
-    }
+    technologies: ["Generative AI", "Agentic AI", "MCP", "Python", "Java", "Pentaho Data Integration", "Pentaho Data Catalog", "AWS"]
+  },
+  {
+    id: "exp1",
+    role: "Solutions Architect",
+    company: "Hitachi Vantara",
+    team: "Product Innovation & Professional Services",
+    location: "London, United Kingdom",
+    period: "Jul 2022 – Jun 2026",
+    bulletPoints: [
+      "Directed a $2M GenAI initiative with Hitachi Ltd (Japan). Designed, architected and coded GenAI plugins for Pentaho Data Integration in Java with LangChain4j, now used in sales, pre-sales and customer AI programmes.",
+      "Cut migration effort by 60–70% on a customer project by designing and coding an agentic accelerator that converts Informatica mappings to Pentaho, using LangChain, LangGraph, RAG and MCP.",
+      "Helped secure a renewal with a leading telecoms operator by designing its data governance framework and reporting layer.",
+      "Designed and delivered Pentaho CDC (change data capture), built on Debezium. It is a lighthouse project now in Limited Availability with a services contract.",
+      "Led three data stewards delivering GDPR compliance and PII detection for public and private sector clients across EMEA, preparing data for safe use in AI.",
+      "Mentored a global team of data architects and set reusable data design and DevOps patterns."
+    ],
+    technologies: ["Generative AI", "LangChain", "LangChain4j", "LangGraph", "RAG", "MCP", "Python", "Java", "Pentaho Data Integration", "Pentaho Data Catalog", "Debezium", "AWS", "Snowflake", "Terraform", "Docker"]
   },
   {
     id: "exp2",
-    role: "Data Architect & Analytics Manager",
+    role: "Solutions Architect & Project Manager (AI & Analytics)",
     company: "Cognizant",
-    location: "India & United Kingdom",
-    period: "Jan 2019 – Jul 2022",
+    location: "United Kingdom & India",
+    period: "Jan 2012 – Jul 2022",
+    progression: "Programmer Analyst (2012–15), Associate – Projects (2015–18), Solutions Architect (2018–21), Project Manager (2022)",
     bulletPoints: [
-      "Architected secure, serverless cloud pipelines (AWS Glue, Lambda, Athena, Snowflake) supporting real-time sales BI and trade settlements for Tier-1 investment banks and global pharmaceutical leaders.",
-      "Engineered event-driven microservices running on Kubernetes to automate complex parsing of structured and unstructured business communications.",
-      "Spearheaded technical responses to RFP/RFC consultations, successfully securing high-value multi-year modernization engagements."
+      "Led a team of 20 delivering cloud and big data solutions, and ran the data governance and data quality board for a major pharmaceutical company in EMEA.",
+      "Architected a serverless, event-driven analytics platform on AWS and Snowflake for a German pharmaceutical company, bringing ERP, sales and API data into live dashboards.",
+      "Architected a regulatory trade settlements solution for a leading investment bank, using Spark, Hive, Impala and Confluent Kafka.",
+      "Built Kubernetes microservices that parse emails and inter-bank messages with PyTorch transformer models.",
+      "Improved dashboard query performance by up to 90% by refactoring data models, and shortened warehouse ingestion cycles by about 30% with reusable metadata components."
     ],
-    technologies: ["AWS", "Snowflake", "Terraform", "Docker", "Kubernetes", "Python", "Tableau", "GitLab CI/CD"],
-    featuredProject: {
-      name: "Serverless Analytics Ecosystem",
-      description: "Co-designed an event-driven analytics pipeline on AWS to support marketing data processing and Tableau reporting."
-    }
+    technologies: ["AWS", "Snowflake", "Cloudera", "Kafka", "Spark", "Hive", "PyTorch", "Kubernetes", "Terraform", "Python", "Java", "SQL", "Pentaho Data Integration", "Tableau"]
+  }
+];
+
+export const ENTERPRISE_PROJECTS = [
+  {
+    label: "AGENTIC AI · MIGRATION",
+    name: "Agentic Migration Accelerator",
+    description: "Agent workflows that convert Informatica mappings to Pentaho Data Integration, built with LangChain, LangGraph, RAG and MCP. Reduced migration effort by 60–70%.",
+    company: "Hitachi Vantara"
   },
   {
-    id: "exp3",
-    role: "Senior Associate & Tech Consultant",
-    company: "Cognizant",
-    location: "India",
-    period: "Jan 2015 – Dec 2018",
-    bulletPoints: [
-      "Designed and developed low-latency streaming clusters using Apache Kafka, Spark Streaming, and Cloudera Hadoop for financial transaction routing.",
-      "Refactored underlying database schemas and partitioning strategies, improving dashboard query performance by up to 90%.",
-      "Won first prize in the Cognizant Global Innovation Challenge with a custom AI prototype designed to automatically translate and compile languages."
-    ],
-    technologies: ["Kafka", "Apache Spark", "Hive", "Python", "Java", "Pentaho Data Integration", "Pentaho Business Analytics", "Tableau", "Cloudera"],
-    featuredProject: {
-      name: "Language Translation Engine",
-      description: "Built an AI prototype to translate and compile code, winning first prize in the Cognizant Global Innovation Challenge."
-    }
+    label: "CLOUD · ANALYTICS",
+    name: "Serverless Analytics Ecosystem",
+    description: "An event-driven analytics platform on AWS that brings ERP, sales and API data into real-time commercial dashboards for a pharmaceutical company.",
+    company: "Cognizant"
   },
   {
-    id: "exp4",
-    role: "Software Engineer & Tech Analyst",
-    company: "Cognizant",
-    location: "India",
-    period: "Jan 2012 – Dec 2014",
-    bulletPoints: [
-      "Engineered robust batch extraction, transformation, and high-throughput ingestion pipelines using enterprise orchestration platforms such as Pentaho Data Integration and Alteryx.",
-      "Developed Java services and SQL databases, and peer-reviewed technical designs."
-    ],
-    technologies: ["Java", "SQL", "Pentaho Data Integration", "Alteryx", "Linux"],
-    featuredProject: {
-      name: "High-Throughput Ingestion Framework",
-      description: "Designed reusable components for automated metadata injection, accelerating data warehouse ingestion cycles by approximately 30%."
-    }
+    label: "AI · INNOVATION",
+    name: "Language Translation Engine",
+    description: "A deep learning prototype that translates code between programming languages. Won first prize in the Cognizant Global Innovation Challenge.",
+    company: "Cognizant"
   }
 ];
 
 export const SKILL_CATEGORIES: SkillCategory[] = [
   {
+    title: "Applied AI & Software Engineering",
+    iconName: "Code2",
+    skills: [
+      { name: "Agentic AI & MCP", featured: true, frequency: "Daily" },
+      { name: "RAG & LLM orchestration (LangChain, LangGraph)", featured: true, frequency: "Daily" },
+      { name: "Claude, OpenAI & Gemini", featured: true, frequency: "Daily" },
+      { name: "Human approval & durable agent runs", featured: true, frequency: "Frequent" },
+      { name: "Observability (OpenTelemetry)", featured: false, frequency: "Frequent" },
+      { name: "Python (PyTorch / scikit-learn)", level: 95, featured: true, frequency: "Daily" },
+      { name: "Java (Core, Spring)", level: 88, featured: true, frequency: "Daily" },
+    ]
+  },
+  {
     title: "Enterprise Data Architecture & Cloud",
     iconName: "Database",
     skills: [
-      { name: "Pentaho Data Integration", level: 98, featured: true, frequency: "Daily" },
-      { name: "Pentaho Data Catalog", level: 95, featured: true, frequency: "Daily" },
       { name: "AWS & Big Data Platforms", level: 95, featured: true, frequency: "Daily" },
       { name: "Snowflake & Amazon Athena", level: 93, featured: true, frequency: "Daily" },
-      { name: "Data Governance (GDPR / PII)", level: 90, featured: false, frequency: "Frequent" },
-      { name: "Streaming & Messaging (Kafka / Kinesis / SQS)", level: 88, featured: false, frequency: "Frequent" },
+      { name: "Streaming & CDC (Kafka / Kinesis / Debezium)", featured: true, frequency: "Frequent" },
+      { name: "Data Governance (GDPR / PII)", level: 90, featured: true, frequency: "Frequent" },
+      { name: "Pentaho Data Integration & Data Catalog", featured: true, frequency: "Daily" },
+      { name: "SQL & data modelling", featured: false, frequency: "Daily" },
     ]
   },
   {
-    title: "AI, Machine Learning & Programming",
-    iconName: "Code2",
-    skills: [
-      { name: "GenAI & Agentic AI Systems", level: 96, featured: true, frequency: "Daily" },
-      { name: "Python (PyTorch / scikit-learn)", level: 95, featured: true, frequency: "Daily" },
-      { name: "SQL & HiveQL", level: 92, featured: false, frequency: "Daily" },
-      { name: "Java (Core, Spring, PDI Plugins)", level: 88, featured: false, frequency: "Frequent" },
-      { name: "RAG & LLM Orchestration Tools", level: 94, featured: true, frequency: "Daily" },
-    ]
-  },
-  {
-    title: "DevOps, Infrastructure & Delivery",
+    title: "Advisory, Infrastructure & Delivery",
     iconName: "Cpu",
     skills: [
+      { name: "Executive & pre-sales advisory", featured: true, frequency: "Daily" },
+      { name: "Architecture assessments & AI roadmaps", featured: true, frequency: "Frequent" },
       { name: "Terraform (Infrastructure as Code)", level: 90, featured: true, frequency: "Daily" },
-      { name: "Docker & Kubernetes Orchestration", level: 88, featured: true, frequency: "Frequent" },
-      { name: "CI/CD (GitLab, Jenkins, Actions)", level: 87, featured: false, frequency: "Frequent" },
-      { name: "Enterprise Agile & Pre-sales", level: 92, featured: false, frequency: "Frequent" },
-      { name: "Schedulers (Rundeck, Cron, Control-M)", level: 85, featured: false, frequency: "Frequent" },
+      { name: "Docker & Kubernetes", featured: true, frequency: "Frequent" },
+      { name: "CI/CD (GitHub Actions, GitLab, Jenkins)", featured: false, frequency: "Frequent" },
     ]
   }
 ];
@@ -128,7 +183,7 @@ export const CERTIFICATIONS: Certification[] = [
     color: "from-amber-500 to-orange-600"
   },
   {
-    name: "Oracle Certified Java Programmer",
+    name: "Oracle Certified Professional, Java SE 6 Programmer",
     issuer: "Oracle Corporation",
     year: "2012",
     color: "from-blue-605 to-cyan-550"
@@ -140,7 +195,7 @@ export const CERTIFICATIONS: Certification[] = [
     color: "from-sky-700 to-indigo-650"
   },
   {
-    name: "Google Cloud Platform Architecture (course certificate)",
+    name: "Cloud Architecture with Google Cloud Specialisation (course certificate)",
     issuer: "Coursera / Google Cloud",
     year: "2020",
     color: "from-blue-500 to-slate-600"
@@ -167,6 +222,46 @@ export const CERTIFICATIONS: Certification[] = [
 
 export const BLOG_ARTICLES: BlogArticle[] = [
   {
+    id: "openmarkdown",
+    title: "Introducing OpenMarkdown: the Markdown editor your AI agent can work in",
+    url: "https://appsthatmatter.uk/blog/introducing-openmarkdown/",
+    publishDate: "2026-12-02",
+    readingTime: "",
+    category: "AI Agents",
+    summary: "How coding agents can edit a document through MCP while a person reviews every change.",
+    tags: ["AI agents", "MCP", "Open source"]
+  },
+  {
+    id: "koonj",
+    title: "Introducing Koonj: know your data, archive cold files, and bring them back",
+    url: "https://appsthatmatter.uk/blog/introducing-koonj/",
+    publishDate: "2026-12-08",
+    readingTime: "",
+    category: "Data Platforms",
+    summary: "An open-source data catalog and tiered storage archival platform.",
+    tags: ["Open source", "Data management", "Storage"]
+  },
+  {
+    id: "xai",
+    title: "Demystifying the black box: a hands-on guide to explainable AI",
+    url: "https://tech-spaghetti.com/2026/06/09/demystifying-the-black-box-a-hands-on-guide-to-explainable-ai-xai/",
+    publishDate: "2026-06-09",
+    readingTime: "",
+    category: "Responsible AI",
+    summary: "Three ways to explain an XGBoost classifier: permutation importance, partial dependence and SHAP.",
+    tags: ["Explainable AI", "Responsible AI", "Python"]
+  },
+  {
+    id: "infra",
+    title: "Designing AI infrastructure for the modern enterprise",
+    url: "https://tech-spaghetti.com/2025/08/26/designing-ai-infrastructure-for-the-modern-enterprise/",
+    publishDate: "2025-08-26",
+    readingTime: "",
+    category: "AI Architecture",
+    summary: "The hardware, data pipelines, networking and processes behind production AI.",
+    tags: ["AI infrastructure", "Architecture", "MLOps"]
+  },
+  {
     id: "blog1",
     title: "GenAI Plugin Suite: Unlocking the Power of Pentaho Data Integration with GenAI",
     url: "https://pentaho.com/insights/blogs/genai-plugin-suite-unlocking-the-power-of-pentaho-data-integration-with-genai/",
@@ -189,17 +284,6 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     coverImage: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=600"
   },
   {
-    id: "blog3",
-    title: "IaC – Terraform: Provisioning AWS",
-    url: "https://anotherreeshu.wordpress.com/2020/05/13/iac-terraform-provisioning-aws/",
-    publishDate: "2020-05-13",
-    readingTime: "6 min read",
-    category: "DevOps",
-    summary: "Demystifying infrastructure as code. This practical guide covers writing custom TF configurations, managing state files, and spinning up safe multi-AZ Amazon VPCs, subnets, and EC2 nodes cleanly.",
-    tags: ["Terraform", "AWS", "Infrastructure-as-Code", "DevOps"],
-    coverImage: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=600"
-  },
-  {
     id: "blog4",
     title: "Cloud Adoption CAN be bad for you … if not done right",
     url: "https://anotherreeshu.wordpress.com/2020/01/19/cloud-adoption-can-be-bad-for-you-if-not-done-right/",
@@ -209,17 +293,6 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     summary: "A reality check on cloud migrations. Analyzes typical corporate fallacies (lift-and-shift traps, blind vendor lock-in, dynamic bill expansion), and presents architectural frameworks for successful multi-cloud governance.",
     tags: ["Cloud Strategy", "Cloud Adoption", "Enterprise Architecture", "FinOps"],
     coverImage: "https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&fit=crop&q=80&w=600"
-  },
-  {
-    id: "blog5",
-    title: "Extracting Tables from PDF",
-    url: "https://anotherreeshu.wordpress.com/2019/07/06/extracting-tables-from-pdf/",
-    publishDate: "2019-07-06",
-    readingTime: "4 min read",
-    category: "Data Wrangling",
-    summary: "Stop manual transcription. Shares real coding blueprints utilizing Python extraction libraries (Tabula, PDFPlumber) combined with Pandas workflows to clean, structure, and export complex tables from flat docs.",
-    tags: ["Python", "PDF Extraction", "Pandas", "Data Cleansing"],
-    coverImage: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&q=80&w=600"
   }
 ];
 

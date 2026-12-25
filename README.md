@@ -1,6 +1,6 @@
 # Rishu Shrivastava — Portfolio
 
-Personal portfolio for Rishu Shrivastava, a London-based Senior Data & AI Architect specialising in enterprise data platforms, cloud architecture and product innovation.
+Personal portfolio for Rishu Shrivastava, a London-based Data & AI Architect working on applied AI, enterprise data platforms and open-source agent infrastructure.
 
 **Website:** [www.rishushrivastava.com](https://www.rishushrivastava.com/)
 
@@ -8,10 +8,13 @@ The site helps recruiters and collaborators explore technical expertise, career 
 
 ## Design and features
 
-- Warm white and cream surfaces with navy typography and blue accents.
-- Skills grouped into data architecture, AI engineering and platform delivery.
-- Career timeline, project highlights, and expandable certifications and training.
-- Responsive navigation, keyboard focus indicators and a skip-to-content link.
+- Navy header and contact areas, white and pale blue sections, and one blue accent, matching the resume PDF.
+- A results strip, and an example LangBraid run showing approval, crash and resume.
+- Open-source products (LangBraid, Koonj, Storage connectors, OpenMarkdown) with product and code links.
+- Skills grouped into applied AI, data architecture, and advisory and delivery.
+- A two-page resume PDF, built from HTML in this repository.
+- Career history, enterprise projects, certifications and training.
+- Sticky, responsive navigation, keyboard focus indicators and a skip-to-content link.
 - Print styling for printing the portfolio or saving it as a PDF through the browser.
 - Custom SVG monogram favicon.
 
@@ -51,8 +54,9 @@ Use the local URL printed by Vite for the production preview. The build command 
 
 | File | What to edit |
 | --- | --- |
+| `resume/resume.html` | Resume content; run `npm run resume` after editing |
 | `src/App.tsx` | Page structure, introduction, highlight metrics, contact email and booking link |
-| `src/data.ts` | Profile links, experience, skills, certifications and articles |
+| `src/data.ts` | Profile links, open-source products, experience, skills, certifications and articles |
 | `src/index.css` | Colours, typography, responsive layout and print styles |
 | `public/favicon.svg` | Navy-and-cream RS favicon |
 | `index.html` | Page title, description, browser theme colour, favicon reference and Google Analytics configuration |
@@ -62,6 +66,20 @@ Use the local URL printed by Vite for the production preview. The build command 
 Some profile copy and metrics appear directly in `src/App.tsx`; keep them consistent with `src/data.ts` and the metadata in `index.html`. Verify credential names, earned dates, employment details and project metrics before publishing. An earned date does not establish that a certification is still current.
 
 The active page is composed in `src/App.tsx`. Components retained in `src/components/` are from earlier layouts and are not currently rendered by that page.
+
+## Resume PDF
+
+```sh
+npm run resume
+```
+
+This renders `resume/resume.html` to `public/Rishu_Shrivastava_Resume.pdf` using a local copy of Chrome (set `CHROME_PATH` if it isn't found). It needs an internet connection to load the Inter font. The PDF is committed, because the deployment workflow doesn't build it. Keep its dates, titles and metrics the same as `src/data.ts`.
+
+The public PDF leaves out personal details such as a phone number. To make an application copy that includes them, pass the details and a path outside this repository:
+
+```sh
+RESUME_PRIVATE_DETAILS="extra contact line" npm run resume -- ~/Documents/resume.pdf
+```
 
 ## Deployment
 

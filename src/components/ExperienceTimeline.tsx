@@ -70,7 +70,7 @@ export default function ExperienceTimeline() {
               <Briefcase size={16} />
             </div>
             <div className="mt-4">
-              <span className="block text-xl font-extrabold font-display leading-tight">Shipped GA</span>
+              <span className="block text-xl font-extrabold font-display leading-tight">Limited Availability</span>
               <span className="text-[9px] font-mono font-bold tracking-wider text-slate-400 uppercase">Ecosystem CDC</span>
             </div>
           </div>
