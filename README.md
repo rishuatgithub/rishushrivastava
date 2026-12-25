@@ -8,15 +8,18 @@ The site helps recruiters and collaborators explore technical expertise, career 
 
 ## Design and features
 
-- Navy header and contact areas, white and pale blue sections, and one blue accent, matching the resume PDF.
-- A results strip, and an example LangBraid run showing approval, crash and resume.
-- Open-source products (LangBraid, Koonj, Storage connectors, OpenMarkdown) with product and code links.
-- Skills grouped into applied AI, data architecture, and advisory and delivery.
+- **Ask my work:** visitors ask a question and see the closest matching facts, quoted from the site. Search combines a small embedding model (multi-qa-MiniLM-L6-cos-v1, run in the browser with Transformers.js) with keyword matching. It retrieves and never generates text.
+- **Fact map:** every fact is placed in 2D by meaning, and the current answers are highlighted.
+- **LangBraid simulation:** approve a refund, crash the process and resume it.
+- Open-source products, experience, enterprise projects, skills, training and writing.
 - A two-page resume PDF, built from HTML in this repository.
-- Career history, enterprise projects, certifications and training.
-- Sticky, responsive navigation, keyboard focus indicators and a skip-to-content link.
-- Print styling for printing the portfolio or saving it as a PDF through the browser.
-- Custom SVG monogram favicon.
+- Responsive navigation, visible keyboard focus, a skip link, reduced-motion support and print styles.
+
+### Updating the search
+
+Content lives in `src/data.ts`. After editing it, run `npm run map` to refresh `src/map.json`. The build stops with a reminder if the two are out of step.
+
+Sample questions work with no download. The first typed question downloads about 26 MB (the model from Hugging Face, the runtime from jsDelivr). Questions stay in the visitor's browser. If the model cannot load, keyword search is used.
 
 ## Technology
 
