@@ -1,6 +1,6 @@
 # Rishu Shrivastava — Portfolio
 
-Personal portfolio for Rishu Shrivastava, a London-based Senior Data & AI Architect specialising in enterprise data platforms, cloud architecture and product innovation.
+Personal portfolio for Rishu Shrivastava, a London-based Data & AI Architect working on applied AI, enterprise data platforms and open-source agent infrastructure.
 
 **Website:** [www.rishushrivastava.com](https://www.rishushrivastava.com/)
 
@@ -8,12 +8,18 @@ The site helps recruiters and collaborators explore technical expertise, career 
 
 ## Design and features
 
-- Warm white and cream surfaces with navy typography and blue accents.
-- Skills grouped into data architecture, AI engineering and platform delivery.
-- Career timeline, project highlights, and expandable certifications and training.
-- Responsive navigation, keyboard focus indicators and a skip-to-content link.
-- Print styling for printing the portfolio or saving it as a PDF through the browser.
-- Custom SVG monogram favicon.
+- **Ask my work:** visitors ask a question and see the closest matching facts, quoted from the site. Search combines a small embedding model (multi-qa-MiniLM-L6-cos-v1, run in the browser with Transformers.js) with keyword matching. It retrieves and never generates text.
+- **Fact map:** every fact is placed in 2D by meaning, and the current answers are highlighted.
+- **LangBraid simulation:** approve a refund, crash the process and resume it.
+- Open-source products, experience, enterprise projects, skills, training and writing.
+- A two-page resume PDF, built from HTML in this repository.
+- Responsive navigation, visible keyboard focus, a skip link, reduced-motion support and print styles.
+
+### Updating the search
+
+Content lives in `src/data.ts`. After editing it, run `npm run map` to refresh `src/map.json`. The build stops with a reminder if the two are out of step.
+
+Sample questions work with no download. The first typed question downloads about 26 MB (the model from Hugging Face, the runtime from jsDelivr). Questions stay in the visitor's browser. If the model cannot load, keyword search is used.
 
 ## Technology
 
@@ -51,8 +57,9 @@ Use the local URL printed by Vite for the production preview. The build command 
 
 | File | What to edit |
 | --- | --- |
+| `resume/resume.html` | Resume content; run `npm run resume` after editing |
 | `src/App.tsx` | Page structure, introduction, highlight metrics, contact email and booking link |
-| `src/data.ts` | Profile links, experience, skills, certifications and articles |
+| `src/data.ts` | Profile links, open-source products, experience, skills, certifications and articles |
 | `src/index.css` | Colours, typography, responsive layout and print styles |
 | `public/favicon.svg` | Navy-and-cream RS favicon |
 | `index.html` | Page title, description, browser theme colour, favicon reference and Google Analytics configuration |
@@ -62,6 +69,20 @@ Use the local URL printed by Vite for the production preview. The build command 
 Some profile copy and metrics appear directly in `src/App.tsx`; keep them consistent with `src/data.ts` and the metadata in `index.html`. Verify credential names, earned dates, employment details and project metrics before publishing. An earned date does not establish that a certification is still current.
 
 The active page is composed in `src/App.tsx`. Components retained in `src/components/` are from earlier layouts and are not currently rendered by that page.
+
+## Resume PDF
+
+```sh
+npm run resume
+```
+
+This renders `resume/resume.html` to `public/Rishu_Shrivastava_Resume.pdf` using a local copy of Chrome (set `CHROME_PATH` if it isn't found). It needs an internet connection to load the Inter font. The PDF is committed, because the deployment workflow doesn't build it. Keep its dates, titles and metrics the same as `src/data.ts`.
+
+The public PDF leaves out personal details such as a phone number. To make an application copy that includes them, pass the details and a path outside this repository:
+
+```sh
+RESUME_PRIVATE_DETAILS="extra contact line" npm run resume -- ~/Documents/resume.pdf
+```
 
 ## Deployment
 

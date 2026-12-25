@@ -67,7 +67,7 @@ export default function Header() {
               <div className="space-y-3">
                 <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-[#f1f5f9] border border-[#e2e8f0] text-[#475569] text-[11px] font-mono font-bold uppercase tracking-wider">
                   <Sparkles size={11} className="text-[#3b82f6]" />
-                  Pentaho / Hitachi Vantara
+                  Pentaho
                 </div>
                 <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-extrabold text-[#0f172a] tracking-tight leading-none">
                   {INTRO_HIGHLIGHTS.name}
